@@ -1,4 +1,3 @@
-// src/components/organisms/Navbar.jsx
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -9,9 +8,10 @@ export const Navbar = () => {
   const { carrito } = useCarrito();
   const navigate = useNavigate();
 
-  const rolActual = usuario?.rol || localStorage.getItem('rol');
+  const rolActual = (usuario?.rol || localStorage.getItem('rol') || '').toUpperCase();
   const tieneSesion = Boolean(usuario || localStorage.getItem('token'));
   const puedeGestionar = rolActual === 'ADMIN' || rolActual === 'VENDEDOR';
+  const esAdmin = rolActual === 'ADMIN';
 
   const handleCerrarSesion = () => {
     cerrarSesion();
@@ -60,10 +60,15 @@ export const Navbar = () => {
                 </li>
               </>
             )}
+
+            {esAdmin && (
+              <li className="nav-item">
+                <Link className="nav-link" to="/usuarios">Usuarios</Link>
+              </li>
+            )}
           </ul>
 
           <div className="d-flex align-items-center gap-3">
-            {/* Botón Carrito */}
             <Link to="/carrito" className="btn btn-outline-light position-relative">
               🛒 Carrito
               {carrito && carrito.length > 0 && (
@@ -73,7 +78,6 @@ export const Navbar = () => {
               )}
             </Link>
 
-            {/* Menú de Usuario / Iniciar Sesión */}
             {usuario ? (
               <div className="dropdown">
                 <button

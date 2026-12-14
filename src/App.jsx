@@ -1,4 +1,3 @@
-// src/App.jsx
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Inicio } from './pages/Inicio';
@@ -13,6 +12,7 @@ import { CarritoProvider } from './context/CarritoContext';
 import { Stock } from './pages/Stock';
 import ProductosPage from './pages/ProductosPage';
 import PedidosPage from './pages/PedidosPage';
+import UsuariosPage from './pages/UsuariosPage';
 
 function RutaProtegida({ children, rolesPermitidos }) {
   const token = localStorage.getItem('token');
@@ -63,6 +63,14 @@ function App() {
               element={
                 <RutaProtegida rolesPermitidos={['ADMIN', 'VENDEDOR']}>
                   <ProductosPage />
+                </RutaProtegida>
+              }
+            />
+            <Route
+              path="/usuarios"
+              element={
+                <RutaProtegida rolesPermitidos={['ADMIN']}>
+                  <UsuariosPage />
                 </RutaProtegida>
               }
             />
